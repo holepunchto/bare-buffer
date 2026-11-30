@@ -5,26 +5,16 @@ find_package(cmake-fetch REQUIRED PATHS node_modules/cmake-fetch)
 
 project(bare_buffer C)
 
-fetch_package("github:holepunchto/libutf#b22ffb0")
-fetch_package("github:holepunchto/libbase64#0941b4b")
-fetch_package("github:holepunchto/libhex#7c3e8b1")
+fetch_package("github:holepunchto/libutf#f7711c9")
+fetch_package("github:holepunchto/libbase64#995e3b5")
+fetch_package("github:holepunchto/libhex#5e59a5c")
 
-add_bare_module(bare_buffer)
-
-target_sources(
-  ${bare_buffer}
-  PRIVATE
+add_bare_module(
+  bare_buffer
+  SOURCES
     binding.c
-)
-
-target_link_libraries(
-  ${bare_buffer}
-  PRIVATE
-    $<TARGET_OBJECTS:utf>
-    $<TARGET_OBJECTS:base64>
-    $<TARGET_OBJECTS:hex>
-  PUBLIC
-    utf
-    base64
-    hex
+  LINK
+    utf::<TYPE>
+    base64::headers
+    hex::headers
 )
